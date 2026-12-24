@@ -184,7 +184,7 @@ body {
 }
 
 #arbol { position: relative; width: min(84vw, 48vh); }
-#arbol svg { display: block; width: 100%; }
+#arbol svg { display: block; width: 100%; overflow: visible; }
 
 /* El cuarto usa las mismas medidas del árbol, así siempre encajan */
 #arbol #cuarto {
@@ -259,6 +259,100 @@ body {
   text-align: center;
   font-size: 1.1rem;
   line-height: 1.35;
+}
+
+/* ---------- La gata ---------- */
+#tocar-gata {
+  position: absolute;
+  top: 93%;
+  left: 55.5%;
+  width: 34%;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  cursor: pointer;
+}
+#tocar-gata:focus-visible { outline: 3px solid white; }
+
+/* Caras: dormida, bostezando y molesta */
+.ojos-molestos { display: none; }
+.molesta .ojos-molestos { display: inline; }
+.molesta .ojos-cerrados { display: none; }
+.boca { transform: scale(0); transform-origin: 137.5px 358px; }
+
+/* Bostezo: levanta la cabeza y abre la boca */
+.cabeza { transform-origin: 145px 362px; }
+.bostezando .cabeza { animation: cabeza-bostezo 2.5s ease-in-out; }
+.bostezando .boca { animation: boca-bostezo 2.5s ease-in-out; }
+@keyframes cabeza-bostezo { 30%, 70% { transform: translateY(-9px) rotate(10deg); } }
+@keyframes boca-bostezo { 15% { transform: scale(0); } 35%, 68% { transform: scale(1.15); } 85% { transform: scale(0); } }
+
+/* Pereza: se para (15 %), estira las patas (50 %) y se acuesta (100 %).
+   Todas las partes usan los mismos tiempos para moverse juntas. */
+.cuerpo { transform-origin: 164px 358px; }
+.cola { transform-origin: 190px 364px; }
+.pata-atras { transform-origin: 188px 367px; transform: scaleY(0.2); }
+.pata-adelante { transform-origin: 148px 350px; transform: translateY(12px) scaleY(0.2); }
+
+.molesta .cuerpo { animation: cuerpo-pereza 5s ease-in-out; }
+.molesta .cabeza { animation: cabeza-pereza 5s ease-in-out; }
+.molesta .cola { animation: cola-pereza 5s ease-in-out; }
+.molesta .pata-atras { animation: atras-pereza 5s ease-in-out; }
+.molesta .pata-adelante { animation: adelante-pereza 5s ease-in-out; }
+
+@keyframes cuerpo-pereza {
+  15%, 32% { transform: translateY(-15px); }
+  47%, 70% { transform: translate(6px, -11px) rotate(-20deg); }
+  84% { transform: translateY(-15px); }
+}
+@keyframes cabeza-pereza {
+  15%, 20% { transform: translate(-6px, -20px); }
+  23% { transform: translate(-9px, -20px); }
+  26% { transform: translate(-3px, -20px); }
+  29%, 32% { transform: translate(-6px, -20px); }
+  47%, 70% { transform: translate(-10px, -5px) rotate(-6deg); }
+  84% { transform: translate(-6px, -20px); }
+}
+@keyframes cola-pereza {
+  15%, 32% { transform: rotate(-30deg); }
+  47% { transform: rotate(-45deg); }
+  58% { transform: rotate(-20deg); }
+  70% { transform: rotate(-45deg); }
+  84% { transform: rotate(-30deg); }
+}
+@keyframes atras-pereza { 15%, 84% { transform: scaleY(1); } }
+@keyframes adelante-pereza {
+  15%, 32% { transform: none; }
+  47%, 70% { transform: translate(-2px, 11px) rotate(78deg) scaleY(1.7); }
+  84% { transform: none; }
+}
+
+#globo {
+  position: absolute;
+  bottom: 27%;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  background: #fff8e7;
+  color: #4a1522;
+  font-size: 1.05rem;
+  text-align: center;
+  pointer-events: none;
+}
+#globo::after { /* la puntica del globo */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 42%;
+  border: 9px solid transparent;
+  border-top-color: #fff8e7;
 }
 
 /* ---------- Tarjeta con la foto ---------- */
@@ -368,5 +462,5 @@ body {
 
 /* Para quien pide menos movimiento en su celular */
 @media (prefers-reduced-motion: reduce) {
-  .punto, .copo, .bombillos circle, #entrar, #sala, #tarjeta[open], #carta[open], #tocar-estrella, .fuego, #nieve-ventana circle, #foto-carta, .rama, #punta, .bola, #arbol .bombillos { animation: none; }
+  .punto, .copo, .bombillos circle, #entrar, #sala, #tarjeta[open], #carta[open], #tocar-estrella, #gata *, .fuego, #nieve-ventana circle, #foto-carta, .rama, #punta, .bola, #arbol .bombillos { animation: none; }
 }

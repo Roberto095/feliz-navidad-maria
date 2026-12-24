@@ -197,6 +197,38 @@ function mostrarRecuerdo(i) {
   }
 }
 
+// ---------- La gata ----------
+const gata = document.querySelector("#gata");
+const globo = document.querySelector("#globo");
+
+// Lo que hace con cada toque. "clase" activa la animación en
+// estilos.css y "dura" es su tiempo en milisegundos.
+const REACCIONES = [
+  { clase: "bostezando", dice: "Uaaah...", dura: 2500 },
+  { clase: "molesta", dice: "¡Mrrr! Déjame dormir", dura: 5000 },
+];
+let toques = 0;
+let ocupada = false; // evita que empiece otra cosa sin terminar
+
+function tocarGata() {
+  if (ocupada) return;
+  ocupada = true;
+
+  // El % alterna: bosteza, se molesta, bosteza, se molesta...
+  const reaccion = REACCIONES[toques % REACCIONES.length];
+  toques++;
+
+  gata.classList.add(reaccion.clase);
+  globo.textContent = reaccion.dice;
+  globo.hidden = false;
+
+  setTimeout(() => {
+    gata.classList.remove(reaccion.clase);
+    globo.hidden = true;
+    ocupada = false;
+  }, reaccion.dura);
+}
+
 // ---------- La carta ----------
 let reloj; // guarda el intervalo para poder detenerlo
 
@@ -251,6 +283,7 @@ function abrirCasa() {
 
 // ---------- Arranque ----------
 punta.addEventListener("click", abrirCarta);
+document.querySelector("#tocar-gata").addEventListener("click", tocarGata);
 document.querySelector("#papel").addEventListener("click", completarCarta);
 document.querySelector("#cerrar-carta").addEventListener("click", () => carta.close());
 carta.addEventListener("close", () => clearInterval(reloj));
