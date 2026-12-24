@@ -1,0 +1,370 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0a1030;
+  color: #fff8e7;
+  font-family: Georgia, "Noto Serif", serif;
+}
+
+#cielo {
+  position: relative;
+  height: 100vh;
+  height: 100svh; /* alto real en celular, sin contar la barra del navegador */
+  overflow: hidden;
+  background: linear-gradient(#0a1030 0%, #24317a 45%, #7a5a9e 70%);
+}
+
+#estrellas, #nieve, #paisaje {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* no estorban al tocar el botón */
+}
+
+/* ---------- Cielo ---------- */
+.punto {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: titilar 3s ease-in-out infinite alternate;
+}
+@keyframes titilar { from { opacity: 0.2; } to { opacity: 1; } }
+
+#luna {
+  position: absolute;
+  top: 27%;
+  left: 13%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #fff3cf;
+  box-shadow: 0 0 40px 10px rgba(255, 243, 207, 0.35);
+}
+
+/* ---------- Texto y botón ---------- */
+#mensaje {
+  position: absolute;
+  top: 7%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  padding: 0 24px;
+  max-width: 620px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+#enviar {
+  position: absolute;
+  bottom: calc(4% + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 26px;
+  background: #ffe08a;
+  color: #3a2300;
+  font: inherit;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#enviar:active { background: #ffd05a; }
+#enviar:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+#enviar[hidden] { display: none; }
+
+/* ---------- Casas ---------- */
+.casa {
+  position: absolute;
+  margin: 0;
+  width: min(38vw, 26vh); /* se adapta al ancho y al alto */
+  text-align: center;
+}
+.casa svg { display: block; width: 100%; }
+.casa figcaption { margin-top: 4px; font-size: 1rem; }
+
+#colombia { left: 5%; bottom: 17%; }
+#espana { right: 5%; bottom: 34%; }
+#espana figcaption { color: #1d2a5e; }
+
+.ventana { fill: #33406e; transition: fill 1s; }
+.ventana.encendida { fill: #ffe9a3; }
+
+.bombillos circle { animation: titilar 1.2s ease-in-out infinite alternate; }
+.bombillos circle:nth-child(even) { animation-delay: -1.2s; }
+
+/* ---------- Estrella viajera ---------- */
+#estrella, .chispa { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+#estrella {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 0 10px #ffd05a);
+}
+
+.chispa {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe08a;
+  animation: apagarse 1s forwards;
+}
+@keyframes apagarse { to { opacity: 0; margin-top: 24px; } }
+
+/* ---------- Nieve ---------- */
+.copo {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: white;
+  animation: caer linear infinite;
+}
+@keyframes caer { to { transform: translate(30px, 105vh); } }
+
+/* ---------- Tocar la casa ---------- */
+[hidden] { display: none !important; }
+
+#entrar {
+  position: absolute;
+  inset: -12px; /* un poco más grande que la casa, fácil de tocar */
+  border: 3px solid #ffe08a;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  animation: latir 1s ease-in-out infinite alternate;
+}
+@keyframes latir { from { opacity: 0.2; } to { opacity: 1; transform: scale(1.05); } }
+
+#pista {
+  position: absolute;
+  bottom: calc(5% + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+/* ---------- Escena 2: la sala ---------- */
+#sala {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
+  z-index: 0; /* deja el cuarto detrás del árbol, pero dentro de la sala */
+  background: radial-gradient(circle at 50% 40%, #fbe3b6, #dfa468);
+  animation: abrir 1.2s ease-in-out;
+}
+@keyframes abrir {
+  from { clip-path: circle(0 at var(--x) var(--y)); }
+  to { clip-path: circle(150vmax at var(--x) var(--y)); }
+}
+
+#titulo-sala {
+  margin: 0 0 14px;
+  color: #6b1f30;
+  outline: none;
+  text-align: center;
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  font-weight: normal;
+}
+
+#arbol { position: relative; width: min(84vw, 48vh); }
+#arbol svg { display: block; width: 100%; }
+
+/* El cuarto usa las mismas medidas del árbol, así siempre encajan */
+#arbol #cuarto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  overflow: visible;
+}
+.muebles { display: none; }
+@media (min-width: 1000px) and (min-height: 501px) {
+  .muebles { display: inline; }
+}
+.fuego {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: arder 0.5s ease-in-out infinite alternate;
+}
+.fuego:nth-of-type(odd) { animation-duration: 0.7s; }
+@keyframes arder { to { transform: scale(0.92, 1.1); } }
+
+#nieve-ventana circle { animation: nevar 6s linear infinite; }
+@keyframes nevar { from { transform: translateY(-10px); } to { transform: translateY(265px); } }
+
+/* El árbol crece de abajo hacia arriba */
+.rama {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: crecer 0.6s ease-out backwards;
+}
+.rama:nth-of-type(1) { animation-delay: 0.5s; }
+.rama:nth-of-type(2) { animation-delay: 0.8s; }
+.rama:nth-of-type(3) { animation-delay: 1.1s; }
+@keyframes crecer { from { transform: scale(0); } }
+
+/* Las lucecitas esperan a que el árbol crezca */
+#arbol .bombillos { animation: aparecer 0.6s 1.6s backwards; }
+@keyframes aparecer { from { opacity: 0; } }
+
+#punta {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 8px #ffd05a);
+  animation: crecer 0.6s ease-out 2.5s backwards;
+}
+
+.bola {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px; /* centra la bola en su punto */
+  padding: 0;
+  border: 8px solid transparent; /* zona extra para el dedo */
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--color) 30%) padding-box;
+  cursor: pointer;
+  animation: crecer 0.4s ease-out backwards;
+}
+.bola.vista { filter: drop-shadow(0 0 8px #ffe9a3); }
+.bola:focus-visible { outline: 3px solid white; }
+
+#recuerdo {
+  display: grid;
+  place-items: center;
+  width: min(100%, 420px);
+  min-height: 84px;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #4a1522;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+/* ---------- Tarjeta con la foto ---------- */
+#tarjeta {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #4a1522;
+}
+#tarjeta[open], #carta[open] { animation: asomar 0.35s ease-out; }
+#tarjeta::backdrop, #carta::backdrop { background: rgba(20, 6, 12, 0.8); }
+@keyframes asomar { from { opacity: 0; transform: scale(0.7) rotate(-4deg); } }
+
+#marco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+#foto {
+  display: block;
+  max-width: 100%;
+  max-height: 66vh; /* la foto completa, sin recortar */
+  border-radius: 6px;
+}
+#texto {
+  margin: 0;
+  max-width: 440px;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+.volver {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 24px;
+  background: #7c2438;
+  color: #fff8e7;
+  font: inherit;
+  cursor: pointer;
+}
+.volver:focus-visible { outline: 3px solid #f4b740; outline-offset: 2px; }
+
+/* ---------- Carta de la estrella ---------- */
+#tocar-estrella {
+  position: absolute;
+  top: 8.2%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+#tocar-estrella:focus-visible { outline: 3px solid white; }
+#tocar-estrella.lista {
+  border-color: #ffe08a;
+  animation: latir 1s ease-in-out infinite alternate;
+}
+
+#carta {
+  width: min(92vw, 480px);
+  max-height: 94vh;
+  padding: 28px 24px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff8e7;
+  color: #4a1522;
+  text-align: center;
+}
+#papel {
+  margin: 0 0 20px;
+  text-align: left;
+  white-space: pre-line; /* respeta los saltos de línea de la carta */
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+#falta { visibility: hidden; }
+#foto-carta {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 20px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover; /* recorta un poco arriba y abajo */
+  object-position: 50% 55%;
+  border-radius: 8px;
+  animation: aparecer 1.5s;
+}
+
+/* Celular acostado: árbol a la derecha, textos a la izquierda */
+@media (max-height: 500px) and (orientation: landscape) {
+  #sala { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  #titulo-sala { align-self: end; font-size: 1.8rem; }
+  #recuerdo { align-self: start; justify-self: center; }
+  #arbol { grid-column: 2; grid-row: 1 / 3; justify-self: center; width: min(40vw, 70vh); }
+  #foto { max-height: 52vh; }
+  #papel { font-size: 1rem; }
+}
+
+/* Para quien pide menos movimiento en su celular */
+@media (prefers-reduced-motion: reduce) {
+  .punto, .copo, .bombillos circle, #entrar, #sala, #tarjeta[open], #carta[open], #tocar-estrella, .fuego, #nieve-ventana circle, #foto-carta, .rama, #punta, .bola, #arbol .bombillos { animation: none; }
+}
