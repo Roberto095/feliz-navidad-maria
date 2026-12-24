@@ -13,6 +13,7 @@ body {
   height: 100vh;
   height: 100svh; /* alto real en celular, sin contar la barra del navegador */
   overflow: hidden;
+  overflow: clip; /* además impide que la escena se corra de lado */
   background: linear-gradient(#0a1030 0%, #24317a 45%, #7a5a9e 70%);
 }
 
@@ -163,6 +164,7 @@ body {
   gap: 20px;
   padding: 20px;
   overflow: hidden;
+  overflow: clip; /* además impide que la escena se corra de lado */
   z-index: 0; /* deja el cuarto detrás del árbol, pero dentro de la sala */
   background: radial-gradient(circle at 50% 40%, #fbe3b6, #dfa468);
   animation: abrir 1.2s ease-in-out;
